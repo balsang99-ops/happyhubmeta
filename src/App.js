@@ -55,11 +55,11 @@ const PublicHome = () => {
         <img src="/book-cover.png" alt="시대의 착각 표지" style={{width:84,borderRadius:6,border:`1px solid ${P.border}`}}/>
         <div>
           <div style={{color:P.text,fontSize:16,fontWeight:900}}>시대의 착각</div>
-          <div style={{color:P.muted,fontSize:12,lineHeight:1.6}}>효율성만으로는 지속 가능한가?<br/>이상발 저 · PDF 131쪽</div>
+          <div style={{color:P.muted,fontSize:12,lineHeight:1.6}}>매월 업그레이드되는 코웍북<br/>Plan-Do-See · 이상발 저</div>
         </div>
       </div>
-      <a href={EBOOK_URL} target="_blank" rel="noopener noreferrer" style={{...btn,background:P.white,color:P.bg}}>이북 구매 3,900원</a>
-      <div style={{border:`1px solid ${P.gold}55`,borderRadius:10,padding:12,marginBottom:8,color:P.muted,fontSize:12,lineHeight:1.8,textAlign:"center"}}><b style={{color:P.gold}}>코웍 파트너용 E북 3,900원</b><br/>위의 이북 구매 버튼으로 결제해 주세요. <a href="https://pf.kakao.com/_xbyabn" target="_blank" rel="noopener noreferrer" style={{color:P.sky}}>카카오톡 문의</a></div>
+      <a href={EBOOK_URL} target="_blank" rel="noopener noreferrer" style={{...btn,background:P.white,color:P.bg}}>월 구독 3,900원</a>
+      <div style={{border:`1px solid ${P.gold}55`,borderRadius:10,padding:12,marginBottom:8,color:P.muted,fontSize:12,lineHeight:1.8,textAlign:"center"}}>매월 업그레이드되는 E북을 구독하며 Plan-Do-See를 실행합니다. 자동결제가 아니니 매월 다시 결제해 주세요.<br/><b style={{color:P.gold}}>태블릿 버전 399,000원</b> · 오프라인 각인 후 결제<br/><a href="https://pf.kakao.com/_xbyabn" target="_blank" rel="noopener noreferrer" style={{color:P.sky}}>카카오톡 문의</a></div>
       <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" style={{display:"block",textAlign:"center",color:P.sky,fontSize:12,marginTop:6}}>해피허브메타 라이브 바로가기 →</a>
     </div>
   );
