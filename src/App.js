@@ -59,7 +59,7 @@ const PublicHome = () => {
         </div>
       </div>
       <a href={EBOOK_URL} target="_blank" rel="noopener noreferrer" style={{...btn,background:P.white,color:P.bg}}>이북 구매 3,900원</a>
-      <div style={{border:`1px solid ${P.gold}55`,borderRadius:10,padding:12,marginBottom:8,color:P.muted,fontSize:12,lineHeight:1.8,textAlign:"center"}}><b style={{color:P.gold}}>LG 태블릿PC 각인 패키지 399,000원</b><br/>오프라인에서 각인 후 결제해 드립니다. <a href="https://pf.kakao.com/_xbyabn" target="_blank" rel="noopener noreferrer" style={{color:P.sky}}>카카오톡 문의</a></div>
+      <div style={{border:`1px solid ${P.gold}55`,borderRadius:10,padding:12,marginBottom:8,color:P.muted,fontSize:12,lineHeight:1.8,textAlign:"center"}}><b style={{color:P.gold}}>코웍 파트너용 E북 3,900원</b><br/>위의 이북 구매 버튼으로 결제해 주세요. <a href="https://pf.kakao.com/_xbyabn" target="_blank" rel="noopener noreferrer" style={{color:P.sky}}>카카오톡 문의</a></div>
       <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" style={{display:"block",textAlign:"center",color:P.sky,fontSize:12,marginTop:6}}>해피허브메타 라이브 바로가기 →</a>
     </div>
   );
