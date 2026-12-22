@@ -19,6 +19,53 @@ const P = {
   text: "#E8ECF4", muted: "#8B95A8", dim: "#5A6478", white: "#FFFFFF",
 };
 
+const EBOOK_URL = "https://buy.tosspayments.com/products/paymentlink_dmaf1aqq5b5g87jp80cgrn7tg1h?shopId=prlgBmQpELvk";
+const TABLET_URL = "https://buy.tosspayments.com/products/paymentlink_dmaf1bgfgk3xccdx1g09n8r2xwa?shopId=prlgBmQpELvk";
+const JOIN_URL = "https://happyhubmeta.com/m/mobile_login_mysite.asp";
+const LIVE_URL = "https://happyhubmeta.com/";
+const BOOK_KEY = "hhm-book";
+const ADMIN_MODE = new URLSearchParams(window.location.search).has("admin");
+
+let installEvent = null;
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvent = e; });
+if (/KAKAOTALK/i.test(navigator.userAgent)) {
+  window.location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(window.location.href);
+} else {
+  const found = window.location.hash.match(/book=([0-9a-f]{24})/);
+  if (found) {
+    try { localStorage.setItem(BOOK_KEY, found[1]); } catch (e) {}
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+}
+
+const PublicHome = () => {
+  const [help, setHelp] = useState(false);
+  const book = localStorage.getItem(BOOK_KEY);
+  const installed = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+  const btn = { display:"block", width:"100%", padding:13, borderRadius:10, border:"none", fontSize:14, fontWeight:700, textAlign:"center", textDecoration:"none", cursor:"pointer", marginBottom:8, fontFamily:"inherit" };
+  const install = async () => {
+    if (installEvent) { installEvent.prompt(); installEvent = null; } else { setHelp(true); }
+  };
+  return (
+    <div style={{background:P.card,borderRadius:16,padding:20,border:`1px solid ${P.border}`,marginBottom:12}}>
+      {!installed && <button onClick={install} style={{...btn,background:`linear-gradient(135deg,${P.blue},${P.violet})`,color:P.white}}>📲 해피허브메타 앱 설치</button>}
+      {help && <div style={{background:P.bg,borderRadius:10,padding:12,marginBottom:8,color:P.muted,fontSize:12,lineHeight:1.8}}>아이폰·아이패드: Safari의 <b>공유</b> 버튼 → <b>홈 화면에 추가</b><br/>안드로이드·PC: Chrome 메뉴(⋮) → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b></div>}
+      <a href={JOIN_URL} target="_blank" rel="noopener noreferrer" style={{...btn,background:P.emerald,color:P.white}}>무료 회원가입</a>
+      {book && <a href={`https://www.kdure.com/book/${book}/`} style={{...btn,background:P.gold,color:P.bg}}>📖 내 서재: 시대의 착각 읽기</a>}
+      <div style={{display:"flex",gap:14,alignItems:"center",margin:"16px 0 12px"}}>
+        <img src="/book-cover.png" alt="시대의 착각 표지" style={{width:84,borderRadius:6,border:`1px solid ${P.border}`}}/>
+        <div>
+          <div style={{color:P.text,fontSize:16,fontWeight:900}}>시대의 착각</div>
+          <div style={{color:P.muted,fontSize:12,lineHeight:1.6}}>효율성만으로는 지속 가능한가?<br/>이상발 저 · PDF 131쪽</div>
+        </div>
+      </div>
+      <a href={EBOOK_URL} target="_blank" rel="noopener noreferrer" style={{...btn,background:P.white,color:P.bg}}>이북 구매 3,900원</a>
+      <a href={TABLET_URL} target="_blank" rel="noopener noreferrer" style={{...btn,background:"none",border:`1px solid ${P.gold}`,color:P.gold}}>LG 태블릿PC 패키지 399,000원</a>
+      <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" style={{display:"block",textAlign:"center",color:P.sky,fontSize:12,marginTop:6}}>해피허브메타 라이브 바로가기 →</a>
+    </div>
+  );
+};
+
 const App = () => {
   const [phase, setPhase] = useState("loading");
   const [members, setMembers] = useState([]);
@@ -34,6 +81,7 @@ const App = () => {
   const [view, setView] = useState("canvas");
   const [showPhilosophy, setShowPhilosophy] = useState(true);
   const [regStep, setRegStep] = useState(1);
+  const [showLogin, setShowLogin] = useState(ADMIN_MODE);
 
   useEffect(() => {
     const init = async () => {
@@ -161,10 +209,16 @@ const App = () => {
         <div style={{textAlign:"center",marginBottom:28}}>
           <div style={{width:64,height:64,borderRadius:18,margin:"0 auto 12px",background:`linear-gradient(135deg,${P.blue},${P.violet})`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:28,boxShadow:`0 8px 32px ${P.blue}30`}}>🏠</div>
           <h1 style={{fontSize:20,fontWeight:900,margin:"0 0 2px",background:`linear-gradient(135deg,${P.blue},${P.violet})`,WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>해피허브메타</h1>
-          <div style={{color:P.muted,fontSize:11}}>MEMBERSHIP PLATFORM · PRIVATE ACCESS</div>
+          <div style={{color:P.muted,fontSize:11}}>K브랜드 라이브커머스 멤버십</div>
         </div>
 
-        <div style={{background:P.card,borderRadius:16,padding:24,border:`1px solid ${P.border}`}}>
+        <PublicHome />
+        {!showLogin && (
+          <div style={{textAlign:"center"}}>
+            <button onClick={()=>setShowLogin(true)} style={{background:"none",border:"none",color:P.muted,fontSize:12,cursor:"pointer",textDecoration:"underline"}}>기존 멤버십 PIN 로그인</button>
+          </div>
+        )}
+        <div style={{display:showLogin?"block":"none",background:P.card,borderRadius:16,padding:24,border:`1px solid ${P.border}`}}>
 
           {/* Step: Select Tier & PIN */}
           {loginStep === "select" && (<>
@@ -199,7 +253,7 @@ const App = () => {
               로그인
             </button>
 
-            <div style={{textAlign:"center"}}>
+            <div style={{textAlign:"center",display:ADMIN_MODE?"block":"none"}}>
               <button onClick={()=>{setLoginStep("register-admin");setError("");setRegStep(1)}}
                 style={{background:"none",border:"none",color:P.dim,fontSize:10,cursor:"pointer",textDecoration:"underline"}}>
                 관리자: 신규 회원 등록 →
@@ -383,7 +437,7 @@ const App = () => {
         </div>
 
         <div style={{textAlign:"center",marginTop:16}}>
-          <div style={{color:P.dim,fontSize:9}}>🛡️ 사전 등록된 멤버십 회원 전용 · 📱 관리자 셋팅 LG태블릿 & 노트북 접근</div>
+          <div style={{color:P.dim,fontSize:9}}>커머스코 주식회사 · 사업자등록번호 260-87-00700</div>
           <div style={{color:P.dim,fontSize:9,marginTop:4}}>© 2026 해피허브메타 · 커머스코 · 닥터엠디AI™</div>
         </div>
       </div>
